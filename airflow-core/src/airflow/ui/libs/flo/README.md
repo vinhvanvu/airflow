@@ -31,7 +31,7 @@ components straight from Chakra, and the theme makes them look the same wherever
   kind:
   - **Wrappers that narrow:** a few named jobs replace two or more Chakra props, Flo can name them without the app's
     types, and call sites draw one job several ways or committers ask for it. For a button, five named
-    variants could replace Chakra's `variant` and `colorPalette`. Guidance on one prop alone, such as which sizes to use,
+    variants replace Chakra's `variant` and `colorPalette`. Guidance on one prop alone, such as which sizes to use,
     goes in the theme and review, not in types.
   - **Composed:** it fixes a layout or content decision that call sites would otherwise each make, such as
     where a modal's actions go. A wrapper that only assembles Chakra's parts, or sets behavior defaults such
@@ -67,9 +67,10 @@ comments turn it off.
 
 ## Changing the theme
 
-Recipes live in `theme/recipes.ts`, colors in `theme/colors.ts`, and semantic colors in
-`theme/semanticColors.ts`. Flo sets nothing else yet, so spacing, radii, text styles and layer styles are
-Chakra's. The first of a new kind gets its own file in `theme/` and a key in `floConfig`.
+Recipes live in `theme/recipes.ts`, except that a component Flo wraps keeps its recipe in its own folder, such
+as `button/`. Colors live in `theme/colors.ts`, and semantic colors in `theme/semanticColors.ts`. Flo sets
+nothing else yet, so spacing, radii, text styles and layer styles are Chakra's. The first of a new kind gets its
+own file in `theme/` and a key in `floConfig`.
 
 A new color scale goes in `colors.ts` and in `semanticColors.ts`. Without the second, names such as
 `<color>.solid` resolve to nothing, and a component given that `colorPalette` draws in another palette instead.
@@ -108,8 +109,8 @@ How Chakra merges a theme change:
   directly, with an override comment on the line above that says why:
 
   ```ts
-  // oxlint-disable-next-line airflow/flo-boundary -- <why Flo's values don't fit this use>
-  import { SomeComponent } from "@chakra-ui/react";
+  // oxlint-disable-next-line airflow/flo-boundary -- shows the selected option by switching variant
+  import { Box, Button as ChakraButton } from "@chakra-ui/react";
   ```
 
   If the same need comes up in many places, it belongs in Flo's guidance instead.
@@ -124,6 +125,34 @@ How Chakra merges a theme change:
 
 Each opinionated component gets a section here when it moves in: the values it takes and which to use for
 which job.
+
+### Button
+
+`variant` takes five values, one for each job a button does. Each draws in brand, or danger for `destructive`,
+so Button takes no `colorPalette`. It takes one variant, not a different one at each screen width.
+
+| Variant | Job | Look |
+| --- | --- | --- |
+| `primary` (default) | The main action of a view | Chakra's `solid`, brand |
+| `secondary` | Any other action | Chakra's `outline`, brand |
+| `ghost` | A quiet action in dense content: a row, card, list or popover | Chakra's `ghost`, brand |
+| `link` | An action that reads as text | Chakra's `plain`, brand |
+| `destructive` | The confirm of a delete | Chakra's `solid`, danger |
+
+Import Chakra's Button instead, with an override comment, when a button:
+
+- shows a selected or current state by switching variant, until Flo has a selected look. `primary` means the
+  main action, not the selected one, even where it would draw the same. For a set of options, use
+  `ButtonGroupToggle` from `src/system-components`.
+- opens a delete with a danger outline, until Flo has a variant for it. `destructive` is for the confirm.
+- needs another look outside the five.
+
+For an icon-only button, use `IconButton` from `src/system-components` with a `label`, which sets its tooltip and
+accessible name. It defaults to `ghost`.
+
+Chakra's IconButton and CloseButton draw with this recipe too, and until they move into Flo their types take
+Chakra's six variants. IconButton defaults to `primary`, which draws the same as Chakra's `solid` in brand;
+CloseButton sets `ghost` itself.
 
 ## Review checklist
 

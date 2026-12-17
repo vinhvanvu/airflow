@@ -18,11 +18,13 @@
  */
 import { useState } from "react";
 
-import { Box, Button, Center, CloseButton, FileUpload, Spinner, Stack } from "@chakra-ui/react";
+import { Box, Center, CloseButton, FileUpload, Spinner, Stack } from "@chakra-ui/react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { FiUploadCloud } from "react-icons/fi";
 import { LuFileUp } from "react-icons/lu";
+
+import { Button } from "flo";
 
 import type { BulkActionOnExistence, BulkBody_VariableBody_ } from "openapi/requests/types.gen";
 
@@ -154,7 +156,7 @@ const ImportVariablesForm = ({ onClose }: ImportVariablesFormProps) => {
             overflowWrap="anywhere"
             py={2}
             textAlign="start"
-            variant="outline"
+            variant="secondary"
             whiteSpace="normal"
           >
             <LuFileUp /> {translate("variables.import.uploadPlaceholder")}

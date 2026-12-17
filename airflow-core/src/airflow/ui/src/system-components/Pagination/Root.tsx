@@ -18,8 +18,9 @@
  */
 import { forwardRef } from "react";
 
-import type { ButtonProps } from "@chakra-ui/react";
 import { Pagination as ChakraPagination } from "@chakra-ui/react";
+// oxlint-disable-next-line airflow/flo-boundary -- pagination marks the current page by switching variant, until Flo has a selected look
+import type { ButtonProps } from "@chakra-ui/react";
 
 import { paginationContext } from "./context";
 

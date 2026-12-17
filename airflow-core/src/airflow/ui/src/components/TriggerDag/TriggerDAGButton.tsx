@@ -18,11 +18,13 @@
  */
 import { useState } from "react";
 
-import { Button, ButtonGroup, useDisclosure } from "@chakra-ui/react";
+import { useDisclosure } from "@chakra-ui/react";
 import type { DagRunType } from "openapi-gen/requests/types.gen";
 import { useTranslation } from "react-i18next";
 import { FiChevronDown, FiPlay } from "react-icons/fi";
 import { useParams } from "react-router-dom";
+
+import { Button, ButtonGroup } from "flo";
 
 import { useDagRunServiceGetDagRun } from "openapi/queries";
 
@@ -37,7 +39,6 @@ type TriggerDAGButtonProps = {
   readonly allowedRunTypes?: Array<DagRunType> | null;
   readonly dagDisplayName: string;
   readonly dagId: string;
-  readonly variant?: "ghost" | "outline";
   readonly withText?: boolean;
 };
 
@@ -45,7 +46,6 @@ export const TriggerDAGButton = ({
   allowedRunTypes,
   dagDisplayName,
   dagId,
-  variant = "ghost",
   withText = false,
 }: TriggerDAGButtonProps) => {
   const isManualRunDenied =
@@ -124,7 +124,7 @@ export const TriggerDAGButton = ({
       data-testid="trigger-dag-button"
       disabled={isManualRunDenied}
       onClick={handleNormalTrigger}
-      variant={variant}
+      variant="secondary"
     >
       <FiPlay />
       {translate("triggerDag.button")}
@@ -137,7 +137,6 @@ export const TriggerDAGButton = ({
       data-testid="trigger-dag-button"
       disabled={isManualRunDenied}
       onClick={handleNormalTrigger}
-      variant={variant}
     >
       <FiPlay />
     </IconButton>
@@ -173,7 +172,7 @@ export const TriggerDAGButton = ({
                 borderLeftWidth="0"
                 data-testid="trigger-dag-options-button"
                 disabled={isManualRunDenied}
-                variant={variant}
+                variant={withText ? "outline" : "ghost"}
               >
                 <FiChevronDown />
               </IconButton>

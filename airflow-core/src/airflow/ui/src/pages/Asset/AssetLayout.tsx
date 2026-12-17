@@ -87,7 +87,7 @@ export const AssetLayout = () => {
             />
           </CrumbText>
         </BreadcrumbRow>
-        <CreateAssetEvent asset={asset} variant="outline" withText />
+        <CreateAssetEvent asset={asset} withText />
       </HStack>
       <ProgressBar size="xs" visibility={isLoading ? "visible" : "hidden"} />
       <Box flex={1} minH={0}>

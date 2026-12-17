@@ -237,7 +237,6 @@ export const DetailsLayout = ({ error }: Props) => {
                   allowedRunTypes={dag.allowed_run_types}
                   dagDisplayName={dag.dag_display_name}
                   dagId={dag.dag_id}
-                  variant="outline"
                   withText
                 />
               </>

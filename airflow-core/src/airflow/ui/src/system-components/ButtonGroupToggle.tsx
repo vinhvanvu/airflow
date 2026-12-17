@@ -18,8 +18,8 @@
  */
 import type { ReactNode } from "react";
 
-import type { ButtonGroupProps } from "@chakra-ui/react";
-import { Button, ButtonGroup } from "@chakra-ui/react";
+// oxlint-disable-next-line airflow/flo-boundary -- shows the selected option by switching variant, until Flo has a selected look
+import { Button, ButtonGroup, type ButtonGroupProps } from "@chakra-ui/react";
 
 import { IconButton } from ".";
 

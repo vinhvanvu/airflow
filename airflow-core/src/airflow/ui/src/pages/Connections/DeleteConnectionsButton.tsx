@@ -16,9 +16,12 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { Button, Code, Text, useDisclosure } from "@chakra-ui/react";
+// oxlint-disable-next-line airflow/flo-boundary -- outside Flo's five variants: outline in the red palette
+import { Code, Text, useDisclosure, Button as ChakraButton } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { FiTrash2 } from "react-icons/fi";
+
+import { Button } from "flo";
 
 import { Modal } from "src/system-components";
 
@@ -45,23 +48,23 @@ const DeleteConnectionsButton = ({ clearSelections, deleteKeys: connectionIds }:
 
   return (
     <>
-      <Button
+      <ChakraButton
         aria-label={translate("deleteActions.button")}
         colorPalette="red"
         onClick={onOpen}
         variant="outline"
       >
         <FiTrash2 /> {translate("deleteActions.button")}
-      </Button>
+      </ChakraButton>
 
       <Modal
         footerActions={
           <Button
-            colorPalette="red"
             loading={isPending}
             onClick={() => {
               mutate({ requestBody: { actions: [{ action: "delete", entities: connectionIds }] } });
             }}
+            variant="destructive"
           >
             <FiTrash2 /> <Text as="span">{translate("deleteActions.modal.confirmButton")}</Text>
           </Button>

@@ -206,7 +206,8 @@ export const floBoundary = {
       deepImport: "Import Flo through `flo`, not `{{ source }}`. Add what you need to Flo's barrel.",
       namespaceImport:
         "A namespace import of Chakra includes components Flo owns. Import what you need by name, and Flo's components from `flo`.",
-      ownedByFlo: "Flo owns `{{ name }}`. Import it from `flo`, not from Chakra.",
+      ownedByFlo:
+        "Flo owns `{{ name }}`. Import it from `flo`, not from Chakra. `libs/flo/README.md` lists the values it takes and when to override this rule.",
     },
     schema: [
       {
