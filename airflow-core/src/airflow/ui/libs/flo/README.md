@@ -142,6 +142,18 @@ Chakra's IconButton and CloseButton draw with this recipe too, and until they mo
 Chakra's six variants. IconButton defaults to `primary`, which draws the same as Chakra's `solid` in brand;
 CloseButton sets `ghost` itself.
 
+## Storybook
+
+Storybook shows the theme tokens and each Flo component with the app's real Chakra system, and a light/dark toggle in the toolbar. It reads only `libs/flo/**/*.stories.tsx`. Run it from the UI folder with `pnpm storybook` (port 6006), or build it with `pnpm build-storybook`.
+
+Adding stories:
+
+- Put the file beside the component, as `<component>/<component>.stories.tsx`. A Chakra component Flo only restyles through a recipe gets its file in `theme/`, beside `recipes.ts`.
+- Title it `Foundations/<Name>` for tokens, `Components/<Category>/<Name>` for components, with the categories `Actions`, `Forms`, `Data` and `Overlay`.
+- Give the component and each story a usage note in `parameters.docs.description`: when to use it, and when not to.
+- Add a `composeStories` test beside the file, as `<component>.stories.test.tsx`; the stories in `theme/` share `theme/stories.test.tsx`. `pnpm test` runs it.
+- Import only from inside `libs/flo` and from `@chakra-ui/react`, like the rest of Flo.
+
 ## Review checklist
 
 - Flo's components come from `flo`, never from a path inside it or from Chakra, unless an override comment

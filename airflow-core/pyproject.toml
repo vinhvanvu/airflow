@@ -239,6 +239,7 @@ exclude = [
     "src/airflow/ui/node_modules/",
     "src/airflow/api_fastapi/auth/managers/simple/ui/node_modules",
     "src/airflow/ui/openapi.merged.json",
+    "src/airflow/ui/storybook-static/",
     "src/airflow/_shared/AGENTS.md",
     "src/airflow/_shared/README.md",
 ]

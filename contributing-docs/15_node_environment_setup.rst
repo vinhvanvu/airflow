@@ -87,6 +87,19 @@ Follow the `nvm docs <https://github.com/nvm-sh/nvm>`__ to manage your node vers
     # Generate queries and types from the REST API OpenAPI spec
     pnpm codegen
 
+Storybook
+---------
+
+Storybook shows the Flo theme and components (``libs/flo``) in isolation, with the same Chakra theme the app uses and a light/dark toggle in the toolbar. It does not cover app components. Run these from ``airflow/ui``:
+
+.. code-block:: bash
+
+    # Run Storybook on http://localhost:6006
+    pnpm storybook
+
+    # Build a static copy into storybook-static/ (git-ignored)
+    pnpm build-storybook
+
 Project Structure
 -----------------
 

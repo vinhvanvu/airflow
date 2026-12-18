@@ -78,6 +78,6 @@ export default defineConfig({
     globals: true,
     mockReset: true,
     restoreMocks: true,
-    setupFiles: "./testsSetup.ts",
+    setupFiles: ["./testsSetup.ts", "./.storybook/vitest.setup.ts"],
   },
 });

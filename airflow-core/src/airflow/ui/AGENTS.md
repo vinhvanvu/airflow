@@ -22,6 +22,12 @@ For e2e tests (Playwright), see [`tests/e2e/README.md`](tests/e2e/README.md).
 - **API calls:** Use the auto-generated clients in `openapi-gen/` (generated from the OpenAPI spec via `pnpm codegen`). Do not write raw `axios` calls against API endpoints by hand.
 - **No `useMemo` or `useCallback`:** The project uses the React compiler (`babel-plugin-react-compiler`), which handles memoization automatically. Do not add `useMemo` or `useCallback` manually — they are unnecessary and may interfere with the compiler's optimizations.
 
+## Storybook
+
+Storybook covers Flo only. Before you use or change a Flo component or theme token, read its stories file: `libs/flo/<component>/<component>.stories.tsx` for a Flo component, `libs/flo/theme/colors.stories.tsx` for color tokens, or `libs/flo/theme/<component>.stories.tsx` for a Chakra component Flo restyles through a recipe. The usage notes in each story's `parameters.docs.description` say when to use each variant or token, and when not to.
+
+A new Flo component ships a stories file and a `composeStories` test beside it. Run Storybook with `pnpm storybook` (port 6006), or build it with `pnpm build-storybook`.
+
 ## i18n
 
 - **Never add placeholder translations to i18n JSON files.** The English files (`en.json`) are already the source/placeholder — other locale files should only contain real translations. Do not duplicate English strings into non-English locale files as stand-ins.

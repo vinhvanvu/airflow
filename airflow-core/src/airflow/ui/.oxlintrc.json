@@ -720,7 +720,7 @@
         ]
       },
       "jsPlugins": ["eslint-plugin-i18next"],
-      "excludeFiles": ["libs/**/*.test.tsx", "src/**/*.test.tsx"]
+      "excludeFiles": ["libs/**/*.stories.tsx", "libs/**/*.test.tsx", "src/**/*.test.tsx"]
     },
     {
       "files": ["**/*.test.{ts,tsx}", "src/mocks/**", "tests/**", "testsSetup.ts"],
